@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <div>¿Aqui esta mi pagina?</div>
+        <button id="Obtener respuesta">Obtener respuesta</button>
+    <div id="respuesta"> </div>
+</body>
+$(document).ready(function(){
+    $("#Obtener respuesta").click(function(){
+        $.ajax({
+               method:"GET"
+               url:"https://3kk521ccj6.execute-api.use-east-1.amazonaws.com/prod/ws-sw2-2020-1-ajax/ej1"
+        }).done(function(msg){
+            $("#respuesta").html(msg);
+        }).fail(function(err){
+            console.log(err);
+            alert("ocurrió un error al cargar la pagina");
+        });
+    });
+});
+
+<body class="container">
+
+</body>
+</html>
+
